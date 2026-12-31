@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pusula AI — Şahsi Asistanım, Konum &amp; Zaman Takibi</title>
+  <meta name="description" content="Hava durumuna göre kıyafet öneren kişisel yapay zeka asistanı, anlık konumdan ev-yurt-okul mesafe ölçümü ve yıl, ay, hafta, gün ilerleme takibi." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f6e78' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpolygon points='15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Pusula AI</h1>
+          <p class="brand-subtitle" id="greeting-subtitle">Şahsi asistanın, konum ve zaman rehberin</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="live-clock-chip" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="live-date-label">--</span>
+          <span class="clock-divider">·</span>
+          <span id="live-time-label" class="mono-num">--:--:--</span>
+        </div>
+        <button type="button" id="btn-open-settings" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+          </svg>
+          <span>Ayarlar &amp; Konumlar</span>
+        </button>
+        <button type="button" id="btn-theme-toggle" class="btn btn-icon" aria-label="Tema değiştir" title="Tema değiştir">
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- Sol Ana Kolon: Şahsi Yapay Zeka Asistanı -->
+      <section class="panel chat-panel" aria-labelledby="chat-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="chat-heading" class="panel-title">Şahsi Yapay Zeka Asistanım</h2>
+            <p class="panel-desc" id="ai-mode-label">Dahili akıllı asistan aktif · Hava, konum ve zaman verilerine bağlı</p>
+          </div>
+          <div class="panel-actions">
+            <button type="button" id="btn-daily-brief" class="btn btn-soft btn-sm">Günlük Özet</button>
+            <button type="button" id="btn-clear-chat" class="btn btn-ghost btn-sm">Temizle</button>
+          </div>
+        </div>
+
+        <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div>
+
+        <div class="quick-prompts" aria-label="Hızlı sorular">
+          <button type="button" class="prompt-chip" data-prompt="Bugün hava durumuna göre ne giymeliyim?">Bugün ne giymeliyim?</button>
+          <button type="button" class="prompt-chip" data-prompt="Evime, yurduma ve okuluma ne kadar mesafe var?">Ev / Yurt / Okul mesafeleri</button>
+          <button type="button" class="prompt-chip" data-prompt="Yılın, ayın, haftanın ve günün yüzde kaçı bitti?">Zaman ilerlemesi</button>
+          <button type="button" class="prompt-chip" data-prompt="Saat 08:00'da uyanmak için kaçta uyumalıyım?">Uyku saati hesapla</button>
+          <button type="button" class="prompt-chip" data-prompt="Verimli ders çalışmak için kısa bir plan öner">Çalışma önerisi</button>
+        </div>
+
+        <form id="chat-form" class="chat-input-bar">
+          <label for="chat-input" class="sr-only">Asistana sorunuzu yazın</label>
+          <input
+            id="chat-input"
+            type="text"
+            class="chat-input"
+            placeholder="Bir şey sor... (ör. Bugün ne giysem, okula kaç dk, 185*24, yılın kaçı bitti?)"
+            autocomplete="off"
+          />
+          <button type="submit" id="btn-send-chat" class="btn btn-primary">
+            <span>Gönder</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <!-- Sağ Bilgi Kolonu: Hava & Kıyafet, Konum Mesafeleri, Zaman İlerlemesi -->
+      <aside class="side-stack">
+        <!-- 1. Hava Durumu & Kıyafet Özet Kartı -->
+        <section class="panel weather-panel" aria-labelledby="weather-heading">
+          <div class="panel-header compact">
+            <div>
+              <h2 id="weather-heading" class="panel-title">Hava &amp; Giyim Önerisi</h2>
+              <p class="panel-desc" id="weather-location-label">Konum yükleniyor...</p>
+            </div>
+            <div class="weather-controls-inline">
+              <select id="weather-city-select" class="compact-select" aria-label="Şehir veya senaryo seçin">
+                <option value="current">Anlık Konuma Göre</option>
+                <option value="istanbul">İstanbul</option>
+                <option value="ankara">Ankara</option>
+                <option value="izmir">İzmir</option>
+                <option value="eskisehir">Eskişehir</option>
+                <option value="bursa">Bursa</option>
+                <option value="antalya">Antalya</option>
+                <option value="trabzon">Trabzon</option>
+                <option value="sim_rainy">Senaryo: Yağmurlu (9°C)</option>
+                <option value="sim_snow">Senaryo: Karlı &amp; Soğuk (-1°C)</option>
+                <option value="sim_hot">Senaryo: Sıcak Güneşli (30°C)</option>
+              </select>
+              <button type="button" id="btn-refresh-weather" class="btn btn-ghost btn-sm" title="Hava durumunu yenile">Yenile</button>
+            </div>
+          </div>
+
+          <div class="weather-hero">
+            <div class="weather-temp-block">
+              <span id="weather-icon" class="weather-emoji" aria-hidden="true">⛅</span>
+              <div>
+                <div class="weather-temp mono-num" id="weather-temp">--°C</div>
+                <div class="weather-condition" id="weather-condition-text">Veri alınıyor...</div>
+              </div>
+            </div>
+            <div class="weather-metrics">
+              <div class="metric-item">
+                <span class="metric-label">Hissedilen</span>
+                <span class="metric-val mono-num" id="weather-feels">--°C</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Yağış İhtimali</span>
+                <span class="metric-val mono-num" id="weather-rain">%--</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Rüzgar</span>
+                <span class="metric-val mono-num" id="weather-wind">-- km/s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="outfit-box">
+            <div class="outfit-box-header">
+              <span class="outfit-kicker">Günün Kıyafet Tavsiyesi</span>
+              <span class="outfit-badge" id="weather-source-badge">Hazır</span>
+            </div>
+            <p id="outfit-summary-text" class="outfit-text">Hava durumuna göre öneri hazırlanıyor...</p>
+            <div id="outfit-tags" class="outfit-tags"></div>
+          </div>
+        </section>
+
+        <!-- 2. Anlık Konumdan Ev / Yurt / Okul Mesafeleri -->
+        <section class="panel distance-panel" aria-labelledby="distance-heading">
+          <div class="panel-header compact">
+            <div>
+              <h2 id="distance-heading" class="panel-title">Ev · Yurt · Okul Mesafeleri</h2>
+              <p class="panel-desc" id="current-loc-summary">Anlık konum bekleniyor</p>
+            </div>
+            <div class="panel-actions">
+              <button type="button" id="btn-detect-gps" class="btn btn-soft btn-sm">Konumumu Bul</button>
+              <button type="button" id="btn-edit-places" class="btn btn-ghost btn-sm">Düzenle</button>
+            </div>
+          </div>
+
+          <div class="radar-and-list">
+            <div class="radar-wrap" aria-label="Anlık konum ve hedeflerin yön grafiği">
+              <svg id="distance-radar-svg" viewBox="0 0 220 220" class="radar-svg" role="img" aria-label="Konum mesafe radarı"></svg>
+            </div>
+
+            <div class="places-list" id="places-list"></div>
+          </div>
+          <p class="nearest-callout" id="nearest-callout">En yakın konum hesaplanıyor...</p>
+        </section>
+
+        <!-- 3. Yıl / Ay / Hafta / Gün İlerleme Takibi -->
+        <section class="panel time-panel" aria-labelledby="time-heading">
+          <div class="panel-header compact">
+            <div>
+              <h2 id="time-heading" class="panel-title">Zaman İlerlemesi</h2>
+              <p class="panel-desc">Anlık saatine göre ne kadarı tamamlandı</p>
+            </div>
+            <span class="mono-num time-year-tag" id="time-year-tag">2026</span>
+          </div>
+
+          <div class="progress-grid" id="time-progress-grid">
+            <!-- JS tarafından doldurulacak -->
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Ayarlar, Konumlar & Harici Yapay Zeka Modalı -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title" class="panel-title">Konumlar &amp; Kişisel Ayarlar</h2>
+          <p class="panel-desc">Değişiklikler sadece tarayıcında (localStorage) saklanır.</p>
+        </div>
+        <button type="button" id="btn-close-settings" class="btn btn-ghost btn-sm" aria-label="Pencereyi kapat">Kapat</button>
+      </div>
+
+      <form id="settings-form" class="modal-body">
+        <div class="settings-section">
+          <h3 class="settings-subtitle">Anlık Konumum</h3>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="input-current-label">Konum Adı</label>
+              <input id="input-current-label" type="text" placeholder="Örn. Beşiktaş / Kampüs" />
+            </div>
+            <div class="field">
+              <label for="input-current-coords">Koordinat veya Google Haritalar Linki</label>
+              <input id="input-current-coords" type="text" placeholder="41.0422, 29.0067 veya Maps URL" />
+            </div>
+          </div>
+          <div class="quick-preset-row">
+            <button type="button" class="btn btn-soft btn-sm" id="btn-modal-gps">GPS ile Anlık Konumu Al</button>
+            <select id="preset-location-select" class="compact-select" aria-label="Hazır başlangıç konumu seç">
+              <option value="">Hazır konum yükle...</option>
+              <option value="besiktas">İstanbul · Beşiktaş Meydan</option>
+              <option value="kadikoy">İstanbul · Kadıköy Rıhtım</option>
+              <option value="kizilay">Ankara · Kızılay</option>
+              <option value="bornova">İzmir · Bornova</option>
+              <option value="odunpazari">Eskişehir · Odunpazarı</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3 class="settings-subtitle">Kayıtlı Yerler (Ev · Yurt · Okul)</h3>
+          <p class="helper-text">Enlem, boylam (örn. <code>41.1055, 29.0235</code>) ya da doğrudan Google Haritalar linki yapıştırabilirsin.</p>
+
+          <div class="place-edit-grid">
+            <div class="place-edit-card">
+              <label for="input-home-name">Ev Etiketi</label>
+              <input id="input-home-name" type="text" value="Evim" />
+              <label for="input-home-coords">Koordinat / Maps Linki</label>
+              <input id="input-home-coords" type="text" placeholder="40.9905, 29.0291" />
+            </div>
+            <div class="place-edit-card">
+              <label for="input-dorm-name">Yurt Etiketi</label>
+              <input id="input-dorm-name" type="text" value="Yurdum" />
+              <label for="input-dorm-coords">Koordinat / Maps Linki</label>
+              <input id="input-dorm-coords" type="text" placeholder="41.0672, 28.9942" />
+            </div>
+            <div class="place-edit-card">
+              <label for="input-school-name">Okul Etiketi</label>
+              <input id="input-school-name" type="text" value="Okulum" />
+              <label for="input-school-coords">Koordinat / Maps Linki</label>
+              <input id="input-school-coords" type="text" placeholder="41.1055, 29.0235" />
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3 class="settings-subtitle">Kişisel Profil &amp; Hava Durumu</h3>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="input-user-name">Hitap Adı</label>
+              <input id="input-user-name" type="text" placeholder="Örn. Ahmet" />
+            </div>
+            <div class="field">
+              <label for="select-cold-sensitivity">Üşüme Hassasiyeti</label>
+              <select id="select-cold-sensitivity">
+                <option value="normal">Normal (Standart öneri)</option>
+                <option value="cold">Çabuk üşürüm (+1 katman öner)</option>
+                <option value="warm">Sıcağı çabuk hissederim (Daha hafif öner)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3 class="settings-subtitle">İsteğe Bağlı Harici Yapay Zeka API (Opsiyonel)</h3>
+          <p class="helper-text">Boş bırakırsan dahili akıllı asistan çalışır. Kendi Gemini veya OpenAI uyumlu anahtarını eklersen tüm sorularına canlı bağlamla yanıt verir.</p>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="select-ai-provider">Sağlayıcı</label>
+              <select id="select-ai-provider">
+                <option value="builtin">Dahili Akıllı Asistan (Ücretsiz / Anahtarsız)</option>
+                <option value="gemini">Google Gemini API</option>
+                <option value="openai">OpenAI / Uyumlu API</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="input-api-key">API Anahtarı (Tarayıcıda saklanır)</label>
+              <input id="input-api-key" type="password" placeholder="AIza... veya sk-..." autocomplete="off" />
+            </div>
+          </div>
+          <div class="field" id="openai-endpoint-wrap">
+            <label for="input-api-endpoint">Özel Endpoint (OpenAI için opsiyonel)</label>
+            <input id="input-api-endpoint" type="url" placeholder="https://api.openai.com/v1/chat/completions" />
+          </div>
+        </div>
+
+        <p id="settings-error" class="form-error hidden" role="alert"></p>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-reset-defaults" class="btn btn-ghost">Varsayılana Sıfırla</button>
+          <button type="submit" id="btn-save-settings" class="btn btn-primary">Kaydet ve Güncelle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
